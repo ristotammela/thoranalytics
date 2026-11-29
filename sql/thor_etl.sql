@@ -253,7 +253,8 @@ COPY (
         SIGINT,
         operationother,
         GEOCODE_COUNTRY_CODE,
-        missiondate_day
+        missiondate_day,
+        TGTCOUNTRY
     FROM temp_stage_table
 ) 
 TO 'THOR_Analysis.parquet'

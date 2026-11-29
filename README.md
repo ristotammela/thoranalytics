@@ -40,12 +40,21 @@ Open a new PowerShell window, then verify the installation:
 ```powershell
 duckdb --version
 ```
+
+You can start DuckDB notebook in-browser editor by:
+
+```powershell
+duckdb -ui 
+```
+
 With the Python environment activated and the DuckDB CLI installed, you can do
 complete build by running:
 
 ```powershell
 .\thor-build.ps1
 ```
+
+
 
 ## Updating the Power BI Parquet path
 
@@ -82,13 +91,13 @@ Original data is improved with better country identifying data.
 
 ```mermaid
 flowchart LR
-    original("Original csv <br/> generates parquet using makeparquet.py")
-    raw["THOR_Vietnam_Bombing_Operations.parquet"]
-    geocoder["reverse_geocode.py"]
-    geocoded["THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
+ 
+    raw>"THOR_Vietnam_Bombing_Operations.parquet"]
+    geocoder["/scripts/reverse_geocode.py"]
+    geocoded>"THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
     
 
-    original --> raw
+ 
     raw --> geocoder
     geocoder --> geocoded
     
@@ -101,27 +110,46 @@ python .\scripts\reverse_geocode.py
 ```
 
 
-## Training data for models
+## Generating more user friendly data
 
 Data is extracted from previous step and appended with additional columns
-from csv-files.
+from csv-files. 
 
 
 ```mermaid
 flowchart LR
 
-    geocoded["THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
-    weapons["THOR_Vietnam_Weapons_Glossary.csv"]
-    aircraft["THOR_Vietnam_Aircraft_Glossary.csv"]
-    etl["DuckDB ETL<br/> using thor_etl.sql"]
-    output["Wrangled data in <br/>THOR_Analysis.parquet"]
-   
+    geocoded>"THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
+    weapons>"THOR_Vietnam_Weapons_Glossary.csv"]
+    aircraft>"THOR_Vietnam_Aircraft_Glossary.csv"]
+    database[("DuckDB")]
+    parquet>"THOR_Analysis.parquet"]
+    etlscript["/scripts/thor_etl.sql"]
+    click etlscript href "./sql/thor_etl.sql" "Open ETL SQL"
 
-   
-    geocoded --> etl
-    weapons --> etl
-    aircraft --> etl
-    etl --> output
+
+    subgraph datasources["Extraction"]
+        geocoded>"THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
+        weapons>"THOR_Vietnam_Weapons_Glossary.csv"]
+        aircraft>"THOR_Vietnam_Aircraft_Glossary.csv"]
+
+    end
+
+    subgraph trasformations["Transformation"]
+        etlscript["/scripts/thor_etl.sql"]
+    end
+
+    subgraph load["Load"]
+        parquet
+    end
+
+  
+    geocoded --> database
+    weapons --> database
+    aircraft --> database
+    etlscript --> database
+    database --> parquet
+  
    
 ```
 
@@ -132,7 +160,7 @@ Get-Content .\sql\thor_etl.sql | duckdb
 ```
 
 
-## Model building
+## Model building loop
 
 Model building is an iterative loop where model results are written back to
 Thor_Analysis.parquet and iterated again.
@@ -140,20 +168,44 @@ Thor_Analysis.parquet and iterated again.
 ```mermaid
 flowchart LR
 
+
     joblibmodel["joblib-model"]
-    output["Wrangled data in <br/>THOR_Analysis.parquet"]
-    powerbi["Visualization in <br/>Power BI"]
-    spreadsheet["Spreadsheet in <br/> Excel"]
-    jupyter["Models built in <br/>Python <br/> using Jupyter"]
-    modelupdate["Models updated to Duckdb"]
+    output>THOR_Analysis.parquet]
+    powerbi["Power BI"]
+    spreadsheet["Excel spreadsheet"]
+    duckdbnotebook["DuckDB notebook"]
+    jupyter["Jupyter generates models"]
+    modelupdate[("Duckdb")]
+    load["/scripts/predict_hochiminhtrail"]
 
     
-    output  --> powerbi
-    output  --> spreadsheet
+   subgraph modeling["Model building loop"]
+        jupyter["Jupyter generates models"]
+        joblibmodel["joblib-model"]
+        modelupdate[("Duckdb")]
+        load["/scripts/predict_hochiminhtrail"]
+       
+    end
+
+    subgraph analytics["additional analytics"]
+        powerbi["Power BI"]
+        spreadsheet["Excel spreadsheet"]
+        duckdbnotebook["DuckDB notebook"]
+     
+    end
+
+  
+    output --> powerbi
+    output --> spreadsheet
     output --> jupyter
+    output --> duckdbnotebook
+
     jupyter --> joblibmodel
     joblibmodel --> modelupdate
     modelupdate --> output
+    load --> modelupdate
+    
+  
     
 ```
 
@@ -171,9 +223,9 @@ Generated file is in directory [predictions](predictions/) and can be uploaded
 to database by following command.
 
 
-``powershelll
+```powershell
 Get-Content .\sql\thor_modelupdate.sql | duckdb
-``
+```
 
 
 
