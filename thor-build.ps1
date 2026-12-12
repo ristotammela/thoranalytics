@@ -46,6 +46,7 @@ try {
     Write-Host 'Training and exporting the IMINT model...'
     & $python.Source -m jupyter nbconvert --to notebook --execute --stdout `
         --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=python3 `
+        --KernelManager.transport_encryption=required `
         (Join-Path $PSScriptRoot 'notebooks\THOR-31 - Nearest neighbour.ipynb') | Out-Null
     if ($LASTEXITCODE -ne 0) {
         throw "Notebook execution failed with exit code $LASTEXITCODE."
@@ -66,7 +67,7 @@ try {
 
     Write-Host 'Updating analysis data with predictions...'
     Get-Content -LiteralPath (Join-Path $PSScriptRoot 'sql\thor_modelupdate.sql') |
-        & $duckdb.Source -bail
+        & $duckdb.Source -bail | Out-Null
     if ($LASTEXITCODE -ne 0) {
         throw "Analysis prediction update failed with exit code $LASTEXITCODE."
     }
