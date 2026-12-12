@@ -13,7 +13,7 @@ table PathParquet
 		mode: import
 		source =
 				let
-				    Source = "C:\git\thoranalytics\THOR_Analysis.parquet"
+				    Source = "C:\git\thoranalytics\data\processed\THOR_Analysis.parquet"
 				in
 				    Source
 

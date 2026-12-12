@@ -1,6 +1,6 @@
 SET preserve_insertion_order = false;
 
-SET variable input_path  = 'THOR_Vietnam_Bombing_Operations_geocoded.parquet';
+SET variable input_path  = 'data/processed/THOR_Vietnam_Bombing_Operations_geocoded.parquet';
 
 ## Extract base values from the input Parquet file
 
@@ -38,7 +38,7 @@ FROM read_parquet(getvariable('input_path'));
 CREATE TEMP TABLE map_weapons AS
 SELECT *
 FROM read_csv_auto(
-    'THOR_Vietnam_Weapons_Glossary.csv',
+    'data/raw/THOR_Vietnam_Weapons_Glossary.csv',
     header = true,
     encoding = 'latin-1'
 );
@@ -46,7 +46,7 @@ FROM read_csv_auto(
 CREATE TEMP TABLE map_aircraft AS
 SELECT *
 FROM read_csv_auto(
-    'THOR_Vietnam_Aircraft_Glossary.csv',
+    'data/raw/THOR_Vietnam_Aircraft_Glossary.csv',
     header = true,
     encoding = 'latin-1'
 );
@@ -257,5 +257,5 @@ COPY (
         TGTCOUNTRY
     FROM temp_stage_table
 ) 
-TO 'THOR_Analysis.parquet'
+TO 'data/processed/THOR_Analysis.parquet'
 (FORMAT 'parquet', COMPRESSION 'zstd');

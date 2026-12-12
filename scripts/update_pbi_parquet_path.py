@@ -24,7 +24,8 @@ def main() -> None:
         / "tables"
         / "PathParquet.tmdl"
     )
-    parquet_path = str(repo_root / "THOR_Analysis.parquet").replace('"', '""')
+    analysis_path = repo_root / "data" / "processed" / "THOR_Analysis.parquet"
+    parquet_path = str(analysis_path).replace('"', '""')
     contents = parameter_file.read_text(encoding="utf-8")
 
     source_line = re.compile(r"(?m)^([ \t]*Source[ \t]*=[ \t]*).*$")
@@ -38,7 +39,7 @@ def main() -> None:
     if updated != contents:
         parameter_file.write_text(updated, encoding="utf-8")
 
-    print(f"PathParquet set to {repo_root / 'THOR_Analysis.parquet'}")
+    print(f"PathParquet set to {analysis_path}")
 
 
 if __name__ == "__main__":

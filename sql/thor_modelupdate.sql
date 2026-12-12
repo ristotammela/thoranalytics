@@ -1,6 +1,6 @@
 SET preserve_insertion_order = false;
 
-SET variable input_path  = 'THOR_Analysis.parquet';
+SET variable input_path  = 'data/processed/THOR_Analysis.parquet';
 
 CREATE TEMP TABLE temp_predictions AS
 SELECT *

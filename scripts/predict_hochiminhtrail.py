@@ -53,7 +53,11 @@ def predict(input_path: Path, model_path: Path, output_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "THOR_Analysis.parquet")
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=ROOT / "data" / "processed" / "THOR_Analysis.parquet",
+    )
     parser.add_argument(
         "--model", type=Path, default=ROOT / "model" / "hochiminhtrail-imint-knn.joblib"
     )

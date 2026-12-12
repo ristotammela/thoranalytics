@@ -59,7 +59,8 @@ complete build by running:
 ## Updating the Power BI Parquet path
 
 If you move or clone the repository to a different location, update the Power BI
-`PathParquet` parameter to point to this repository's `THOR_Analysis.parquet`:
+`PathParquet` parameter to point to this repository's
+`data/processed/THOR_Analysis.parquet`:
 
 ```powershell
 python .\scripts\update_pbi_parquet_path.py
@@ -72,7 +73,7 @@ python .\scripts\update_pbi_parquet_path.py
 Jupyter notebooks contain data analytics and are stored in [notebooks](notebooks/).
 In Visual Studio Code, open the repository root as the workspace. The workspace
 settings set the notebook working directory to `notebooks/`; paths from notebooks
-to repository data and model files therefore use `../`.
+to processed data and model files therefore use `../data/processed/` and `../model/`.
 
 # Dataflow
 
@@ -94,9 +95,9 @@ Original data is improved with better country identifying data.
 ```mermaid
 flowchart LR
  
-    raw>"THOR_Vietnam_Bombing_Operations.parquet"]
+    raw>"data/raw/THOR_Vietnam_Bombing_Operations.parquet"]
     geocoder["/scripts/reverse_geocode.py"]
-    geocoded>"THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
+    geocoded>"data/processed/THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
     
 
  
@@ -121,19 +122,19 @@ from csv-files.
 ```mermaid
 flowchart LR
 
-    geocoded>"THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
-    weapons>"THOR_Vietnam_Weapons_Glossary.csv"]
-    aircraft>"THOR_Vietnam_Aircraft_Glossary.csv"]
+    geocoded>"data/processed/THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
+    weapons>"data/raw/THOR_Vietnam_Weapons_Glossary.csv"]
+    aircraft>"data/raw/THOR_Vietnam_Aircraft_Glossary.csv"]
     database[("DuckDB")]
-    parquet>"THOR_Analysis.parquet"]
+    parquet>"data/processed/THOR_Analysis.parquet"]
     etlscript["/scripts/thor_etl.sql"]
     click etlscript href "./sql/thor_etl.sql" "Open ETL SQL"
 
 
     subgraph datasources["Extraction"]
-        geocoded>"THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
-        weapons>"THOR_Vietnam_Weapons_Glossary.csv"]
-        aircraft>"THOR_Vietnam_Aircraft_Glossary.csv"]
+        geocoded>"data/processed/THOR_Vietnam_Bombing_Operations_geocoded.parquet"]
+        weapons>"data/raw/THOR_Vietnam_Weapons_Glossary.csv"]
+        aircraft>"data/raw/THOR_Vietnam_Aircraft_Glossary.csv"]
 
     end
 
@@ -172,7 +173,7 @@ flowchart LR
 
 
     joblibmodel["joblib-model"]
-    output>THOR_Analysis.parquet]
+    output>data/processed/THOR_Analysis.parquet]
     powerbi["Power BI"]
     spreadsheet["Excel spreadsheet"]
     duckdbnotebook["DuckDB notebook"]

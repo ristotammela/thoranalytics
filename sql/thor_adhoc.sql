@@ -1,4 +1,4 @@
-SET variable input_path  = 'THOR_Vietnam_Bombing_Operations.parquet';
+SET variable input_path  = 'data/raw/THOR_Vietnam_Bombing_Operations.parquet';
 
 
 

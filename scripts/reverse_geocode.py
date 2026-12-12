@@ -63,6 +63,7 @@ def geocode_parquet(input_path: Path, output_path: Path) -> None:
     for column in RESULT_COLUMNS.values():
         schema = schema.append(pa.field(column, pa.string()))
 
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -84,12 +85,17 @@ def geocode_parquet(input_path: Path, output_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--input", type=Path, default=ROOT / "THOR_Vietnam_Bombing_Operations.parquet"
+        "--input",
+        type=Path,
+        default=ROOT / "data" / "raw" / "THOR_Vietnam_Bombing_Operations.parquet",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "THOR_Vietnam_Bombing_Operations_geocoded.parquet",
+        default=ROOT
+        / "data"
+        / "processed"
+        / "THOR_Vietnam_Bombing_Operations_geocoded.parquet",
     )
     args = parser.parse_args()
     geocode_parquet(args.input, args.output)

@@ -263,6 +263,23 @@ table THOR_ANALYSIS
 
 		annotation SummarizationSetBy = User
 
+	column TGTCOUNTRY_1
+		dataType: string
+		lineageTag: 6fd7c369-4786-4a35-a2ce-9dbab3d25e7e
+		summarizeBy: none
+		sourceColumn: TGTCOUNTRY_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_ishochiminhtrailoperation
+		dataType: int64
+		formatString: 0
+		lineageTag: 912a7587-36f8-43e4-8eee-bba3af729fb0
+		summarizeBy: sum
+		sourceColumn: predicted_ishochiminhtrailoperation
+
+		annotation SummarizationSetBy = Automatic
+
 	partition THOR_ANALYSIS = m
 		mode: import
 		source =

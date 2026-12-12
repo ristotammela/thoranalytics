@@ -4,9 +4,9 @@ $python = Get-Command python -CommandType Application -ErrorAction Stop | Select
 $duckdb = Get-Command duckdb -CommandType Application -ErrorAction Stop | Select-Object -First 1
 
 $requiredFiles = @(
-    'THOR_Vietnam_Bombing_Operations.parquet',
-    'THOR_Vietnam_Weapons_Glossary.csv',
-    'THOR_Vietnam_Aircraft_Glossary.csv',
+    'data\raw\THOR_Vietnam_Bombing_Operations.parquet',
+    'data\raw\THOR_Vietnam_Weapons_Glossary.csv',
+    'data\raw\THOR_Vietnam_Aircraft_Glossary.csv',
     'scripts\reverse_geocode.py',
     'sql\thor_etl.sql',
     'sql\thor_modelupdate.sql',
