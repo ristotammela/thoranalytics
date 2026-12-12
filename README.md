@@ -91,6 +91,17 @@ Excel can be used for random spreadsheet modeling.
 
 Original data is improved with better country identifying data.
 
+## Converting a source CSV to Parquet
+
+Pass explicit paths to the conversion helper so it works independently of the
+machine or current working directory:
+
+```powershell
+python .\scripts\makeparquet.py `
+    --input .\data\raw\THOR_Vietnam_Bombing_Operations.csv `
+    --output .\data\raw\THOR_Vietnam_Bombing_Operations.parquet
+```
+
 
 ```mermaid
 flowchart LR
