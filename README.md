@@ -1,5 +1,7 @@
 # thoranalytics
-Cleansing THOR Vietnam dataset, feature extraction and data analytics.
+Cleansing THOR Vietnam air war dataset, feature extraction and data analytics.
+
+[![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=ristotammela_thoranalytics)](https://sonarcloud.io/summary/new_code?id=ristotammela_thoranalytics)
 
 
 # Prerequisites

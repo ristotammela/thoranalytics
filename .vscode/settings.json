@@ -1,3 +1,7 @@
 {
-    "jupyter.notebookFileRoot": "${workspaceFolder}/notebooks"
+    "jupyter.notebookFileRoot": "${workspaceFolder}/notebooks",
+    "sonarlint.connectedMode.project": {
+        "connectionId": "ristotammela",
+        "projectKey": "ristotammela_thoranalytics"
+    }
 }
