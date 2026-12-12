@@ -10,3 +10,4 @@ Cartopy
 # Interactive Analysis Environment
 jupyter>=1.0.0
 ipykernel>=6.0.0
+ipython>=8.0.0
