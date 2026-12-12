@@ -11,7 +11,7 @@ $requiredFiles = @(
     'sql\thor_etl.sql',
     'sql\thor_modelupdate.sql',
     'scripts\predict_hochiminhtrail.py',
-    'THOR-31 - Nearest neighbour.ipynb'
+    'notebooks\THOR-31 - Nearest neighbour.ipynb'
 )
 foreach ($file in $requiredFiles) {
     $path = Join-Path $PSScriptRoot $file
@@ -46,7 +46,7 @@ try {
     Write-Host 'Training and exporting the IMINT model...'
     & $python.Source -m jupyter nbconvert --to notebook --execute --stdout `
         --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=python3 `
-        (Join-Path $PSScriptRoot 'THOR-31 - Nearest neighbour.ipynb') | Out-Null
+        (Join-Path $PSScriptRoot 'notebooks\THOR-31 - Nearest neighbour.ipynb') | Out-Null
     if ($LASTEXITCODE -ne 0) {
         throw "Notebook execution failed with exit code $LASTEXITCODE."
     }

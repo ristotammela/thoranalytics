@@ -69,8 +69,10 @@ python .\scripts\update_pbi_parquet_path.py
 
 ## Running Jupyter notebooks
 
-Jupyter notebooks contain data analytics.  You can run them on your favorite
-editor.
+Jupyter notebooks contain data analytics and are stored in [notebooks](notebooks/).
+In Visual Studio Code, open the repository root as the workspace. The workspace
+settings set the notebook working directory to `notebooks/`; paths from notebooks
+to repository data and model files therefore use `../`.
 
 # Dataflow
 
